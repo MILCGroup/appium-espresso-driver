@@ -39,7 +39,7 @@ android {
         targetSdk = appiumTargetSdk.toInt()
         versionCode = 1
         versionName = "1.0"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = "io.appium.espressoserver.MilcAutomationTestRunner"
     }
 
     buildTypes {
@@ -88,6 +88,7 @@ dependencies {
     androidTestImplementation("junit:junit:$appiumJUnitVersion")
     androidTestImplementation("androidx.test:core:$appiumAndroidxTestVersion")
     androidTestImplementation("androidx.test:runner:$appiumAndroidxTestVersion")
+    androidTestImplementation("com.squareup.rx.idler:rx2-idler:0.11.0")
 
     // additionalAndroidTestDependencies placeholder (don't change or delete this line)
 }

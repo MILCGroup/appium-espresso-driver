@@ -16,11 +16,14 @@
 
 package io.appium.espressoserver
 
+import androidx.test.espresso.IdlingPolicies
 import androidx.test.filters.LargeTest
 import io.appium.espressoserver.lib.http.Server
 import org.junit.Assert.assertEquals
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import java.util.concurrent.TimeUnit
 
 /**
  * Instrumentation test, which will execute on an Android device.
@@ -32,6 +35,12 @@ class EspressoServerRunnerTest {
 
     @get:Rule
     val server = Server()
+
+    @Before
+    fun setup() {
+        IdlingPolicies.setMasterPolicyTimeout(3, TimeUnit.MINUTES)
+        IdlingPolicies.setIdlingResourceTimeout(3, TimeUnit.MINUTES)
+    }
 
     @Test
     fun startEspressoServer() {
